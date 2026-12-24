@@ -5,7 +5,7 @@
 **龙蛇之蛰，俾也可忘；玟璇隐曜，美玉韬光** —— 上班摸鱼看文档的 Markdown 阅读器
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?style=flat-square)](#系统要求)
-[![Version](https://img.shields.io/badge/version-0.2.0-success?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-success?style=flat-square)](CHANGELOG.md)
 [![Electron](https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 

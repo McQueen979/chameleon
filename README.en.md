@@ -4,7 +4,7 @@
 
 Read docs at work without an extra window showing up on your screen.
 
-[![version](https://img.shields.io/badge/version-0.1.0-success)](../../releases)
+[![version](https://img.shields.io/badge/version-0.3.0-success)](../../releases)
 [![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)](#)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
