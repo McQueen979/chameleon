@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Chameleon-icon.svg" alt="Chameleon" width="88" height="88" />
+</p>
+
 <div align="center">
 
 # Chameleon · 变色龙
@@ -15,6 +19,10 @@
 
 > **Chameleon** /kəˈmiːliən/ —— 变色龙。背景透明，让文字得以融入下层画面，在需要时出现，不需要时消失。
 
+<p align="center">
+  <img src="docs/封面截图.png" alt="Chameleon 把一篇 Markdown 浮在页面上" width="820">
+</p>
+
 ## 30 秒上手
 
 **把一个笔记文件夹拖到 `Chameleon.exe`（或桌面快捷方式）上即可开始阅读。** 不需要先打开软件，也可以拖入单个 `.md` 文件。
@@ -27,10 +35,6 @@
 | 调整设置 | 双击 `Chameleon Settings.exe` |
 
 发布包内也附有 `QUICKSTART.txt` 简短使用说明。程序只读取笔记，不会修改原文件。
-
-<p align="center">
-  <img src="docs/封面截图.png" alt="Chameleon 把一篇 Markdown 浮在页面上" width="820">
-</p>
 
 ## 目录
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Chameleon-icon.svg" alt="Chameleon" width="88" height="88" />
+</p>
+
 <div align="center">
 
 # Chameleon
