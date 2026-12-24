@@ -15,6 +15,19 @@
 
 > **Chameleon** /kəˈmiːliən/ —— 变色龙。背景透明，让文字得以融入下层画面，在需要时出现，不需要时消失。
 
+## 30 秒上手
+
+**把一个笔记文件夹拖到 `Chameleon.exe`（或桌面快捷方式）上即可开始阅读。** 不需要先打开软件，也可以拖入单个 `.md` 文件。
+
+| 你要做什么 | 怎么做 |
+| --- | --- |
+| 先看看效果 | 双击 `Chameleon.exe`，默认示例笔记会自动打开 |
+| 阅读自己的笔记 | 把装有 `.md` / `.markdown` 文件的文件夹拖到 `Chameleon.exe` 上 |
+| 只读一篇笔记 | 把 `.md` 文件直接拖到 `Chameleon.exe` 上 |
+| 调整设置 | 双击 `Chameleon Settings.exe` |
+
+发布包内也附有 `QUICKSTART.txt` 简短使用说明。程序只读取笔记，不会修改原文件。
+
 <p align="center">
   <img src="docs/封面截图.png" alt="Chameleon 把一篇 Markdown 浮在页面上" width="820">
 </p>
@@ -160,7 +173,7 @@ flowchart LR
 
 1. 从 [GitHub Releases](https://github.com/McQueen979/chameleon/releases/latest) 下载发布包。
 2. 解压到任意可写目录，例如 `D:\Tools\Chameleon`。
-3. 将笔记文件夹或单个 `.md` 文件拖到 `Chameleon.exe` 上，或直接双击启动。
+3. 把笔记文件夹或单个 `.md` 文件拖到 `Chameleon.exe` 上；双击则打开默认示例笔记。
 4. 双击 `Chameleon Settings.exe` 打开设置窗口。
 
 便携包通常包含：
@@ -169,6 +182,7 @@ flowchart LR
 | ------------------------ | ---------------------------------------- |
 | `Chameleon.exe`          | 阅读窗口，支持拖入文件或文件夹           |
 | `Chameleon Settings.exe` | 独立设置窗口                             |
+| `QUICKSTART.txt`         | 简短上手说明                             |
 | `resources\app\`         | 应用源码与运行时依赖                     |
 | 桌面快捷方式             | 构建脚本会尝试创建阅读器和设置器快捷方式 |
 
@@ -318,8 +332,11 @@ chameleon/
 │     ├─ settings.html 设置窗口
 │     ├─ settings.js   设置窗口逻辑
 │     └─ settings.css  设置窗口样式
+├─ assets/              圆角应用图标（PNG / ICO）
+├─ sample-notes/        首次启动展示的示例笔记
 ├─ docs/               截图与演示 GIF
 ├─ build.ps1           便携版离线构建
+├─ QUICKSTART.txt      发布包内的简短使用说明
 ├─ package.json        项目配置与脚本
 ├─ CHANGELOG.md        版本变更记录
 ├─ LICENSE             MIT 许可证

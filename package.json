@@ -24,9 +24,12 @@
     },
     "files": [
       "src/**/*",
+      "assets/**/*",
+      "sample-notes/**/*",
       "package.json"
     ],
     "win": {
+      "icon": "assets/icon.ico",
       "target": [
         {
           "target": "portable",

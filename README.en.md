@@ -15,6 +15,19 @@ Read docs at work without an extra window showing up on your screen.
 
 </div>
 
+## Quick start
+
+**Drag a folder of notes onto `Chameleon.exe` (or its desktop shortcut) to read it.** You do not need to launch the app first; you can also drag in one `.md` file.
+
+| To... | Do this |
+| --- | --- |
+| Preview the app | Double-click `Chameleon.exe` to open the included sample note |
+| Read your notes | Drag a folder containing `.md` / `.markdown` files onto `Chameleon.exe` |
+| Read one note | Drag a `.md` file onto `Chameleon.exe` |
+| Change settings | Double-click `Chameleon Settings.exe` |
+
+The release package also includes `QUICKSTART.txt`. Notes are read-only.
+
 The text floating on top of that page is the app. No frame, no background, no title bar — just glyphs.
 
 ## What it is
@@ -43,10 +56,11 @@ White text for a dark wallpaper, black text for a light document. Drag the four 
 
 Grab `Chameleon.zip` from [Releases](../../releases/latest), unzip anywhere, and run it — no installation.
 
-The folder contains two executables:
+The folder contains two executables and a short guide:
 
-- `Chameleon.exe` — the reading window. Drag a folder or a single `.md` file onto it to open
+- `Chameleon.exe` — the reading window. Double-click to open the sample note, or drag a folder or a single `.md` file onto it
 - `Chameleon Settings.exe` — the settings window. Double-click, no arguments needed
+- `QUICKSTART.txt` — quick usage instructions
 
 Windows 10 / 11 (64-bit). The binaries are unsigned, so Windows may warn on first run: "More info" → "Run anyway".
 
@@ -121,8 +135,11 @@ chameleon/
 │  ├─ main/       window, hover reveal, click-through, config, Markdown rendering
 │  ├─ preload/    contextBridge allow-list
 │  └─ renderer/   reading view and settings window
+├─ assets/        rounded application icon (PNG / ICO)
+├─ sample-notes/  sample note shown on first launch
 ├─ docs/          screenshots and demo GIFs
 ├─ build.ps1      portable build script
+├─ QUICKSTART.txt short usage guide included in the release folder
 ├─ CHANGELOG.md
 └─ package.json
 ```

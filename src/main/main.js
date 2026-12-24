@@ -22,6 +22,7 @@ const createConfig = require('./config');
 const createNotes = require('./notes');
 
 const APP_ROOT = path.join(__dirname, '..', '..');
+const SAMPLE_NOTE = path.join(APP_ROOT, 'sample-notes', '示例笔记.md');
 const MIN_WIDTH = 120;
 const MIN_HEIGHT = 80;
 const DEFAULT_WIDTH = 460;
@@ -106,6 +107,29 @@ function defaultNotesDir() {
     if (fs.existsSync(local)) return local;
   }
   return path.join(app.getPath('userData'), 'notes');
+}
+
+function seedDefaultSample(dir) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    const sample = path.join(dir, '示例笔记.md');
+    if (!fs.existsSync(sample) || !fs.readFileSync(sample, 'utf8').trim()) {
+      fs.copyFileSync(SAMPLE_NOTE, sample);
+    }
+  } catch {
+    /* 目录不可创建时忽略，界面会显示为空 */
+  }
+}
+
+/** 已有配置指向的目录里若留着空白示例占位，补上示例内容；不新建或改动其它笔记 */
+function repairBlankSample(dir) {
+  try {
+    const sample = path.join(dir, '示例笔记.md');
+    if (!fs.existsSync(sample)) return;
+    if (!fs.readFileSync(sample, 'utf8').trim()) fs.copyFileSync(SAMPLE_NOTE, sample);
+  } catch {
+    /* 无法访问时保持原样 */
+  }
 }
 
 function sanitizeBounds(bounds) {
@@ -224,6 +248,7 @@ function createWindow() {
     skipTaskbar: true,
     show: false,
     title: 'Chameleon',
+    icon: path.join(APP_ROOT, 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(APP_ROOT, 'src', 'preload', 'preload.js'),
       contextIsolation: true,
@@ -304,6 +329,7 @@ function openSettings() {
     minWidth: 340,
     minHeight: 420,
     title: 'Chameleon 设置',
+    icon: path.join(APP_ROOT, 'assets', 'icon.png'),
     backgroundColor: '#f9f8f6',
     autoHideMenuBar: true,
     show: false,
@@ -600,14 +626,14 @@ app.whenReady().then(() => {
   cfg.load();
 
   const configured = cfg.get().notesDir;
+  const dir = defaultNotesDir();
+  if (!configured || path.resolve(configured) === path.resolve(dir)) {
+    seedDefaultSample(dir);
+  } else {
+    repairBlankSample(configured);
+  }
   if (!configured) {
     // 只在自己没有记录过笔记目录时给出默认值；用户设置过的路径（哪怕是临时不可用）一律不动
-    const dir = defaultNotesDir();
-    try {
-      fs.mkdirSync(dir, { recursive: true });
-    } catch {
-      /* 目录不可创建时忽略，界面会显示为空 */
-    }
     cfg.save({ notesDir: dir });
   }
 

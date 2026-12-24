@@ -19,6 +19,7 @@ $root = $PSScriptRoot
 $electronDist = Join-Path $root 'node_modules\electron\dist'
 $out = Join-Path $root 'dist\Chameleon'
 $appDir = Join-Path $out 'resources\app'
+$iconPath = Join-Path $root 'assets\icon.ico'
 
 if (-not (Test-Path (Join-Path $electronDist 'electron.exe'))) {
     throw "Electron runtime not found at $electronDist - run npm install first."
@@ -67,7 +68,11 @@ class ChameleonSettings
 }
 '@
     Set-Content -LiteralPath $src -Value $code -Encoding ASCII
-    & $csc /nologo /target:winexe /optimize+ /out:$settingsExe $src | Out-Null
+    if (Test-Path $iconPath) {
+        & $csc /nologo /target:winexe /optimize+ /win32icon:$iconPath /out:$settingsExe $src | Out-Null
+    } else {
+        & $csc /nologo /target:winexe /optimize+ /out:$settingsExe $src | Out-Null
+    }
     Remove-Item -LiteralPath $src -Force -ErrorAction SilentlyContinue
     if (-not (Test-Path $settingsExe)) {
         Write-Warning 'Launcher build failed, falling back to a copy of Chameleon.exe.'
@@ -82,6 +87,25 @@ Write-Host 'Installing application code...'
 New-Item -ItemType Directory -Path $appDir -Force | Out-Null
 Copy-Item -Path (Join-Path $root 'src') -Destination $appDir -Recurse -Force
 Copy-Item -Path (Join-Path $root 'package.json') -Destination $appDir -Force
+Copy-Item -Path (Join-Path $root 'assets') -Destination $appDir -Recurse -Force
+Copy-Item -Path (Join-Path $root 'sample-notes') -Destination $appDir -Recurse -Force
+Copy-Item -LiteralPath (Join-Path $root 'QUICKSTART.txt') -Destination $out -Force
+
+# Embed the icon into the executable so Explorer shows it without the shortcut.
+# rcedit is reused from electron-builder's local winCodeSign cache when present.
+if (Test-Path $iconPath) {
+    $rcedit = @(
+        (Join-Path $env:LOCALAPPDATA 'electron-builder\Cache\winCodeSign\rcedit-x64.exe'),
+        (Join-Path $env:LOCALAPPDATA 'electron-builder\Cache\winCodeSign\rcedit-ia32.exe')
+    ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if ($rcedit) {
+        Write-Host 'Embedding application icon...'
+        & $rcedit (Join-Path $out 'Chameleon.exe') --set-icon $iconPath | Out-Null
+        if ($LASTEXITCODE -ne 0) { Write-Warning 'Failed to embed icon into Chameleon.exe.' }
+    } else {
+        Write-Warning 'rcedit not found - Chameleon.exe keeps the default Electron icon.'
+    }
+}
 
 # Only ship production dependencies (markdown-it and its dependency chain).
 Write-Host 'Copying runtime dependencies...'
@@ -104,8 +128,7 @@ $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($lnk)
 $shortcut.TargetPath = Join-Path $out 'Chameleon.exe'
 $shortcut.WorkingDirectory = $out
-# A plain system document icon: on the desktop it just looks like an ordinary file.
-$shortcut.IconLocation = "$env:SystemRoot\System32\imageres.dll,-102"
+$shortcut.IconLocation = Join-Path $appDir 'assets\icon.ico'
 $shortcut.Description = ''
 $shortcut.Save()
 
@@ -118,9 +141,13 @@ $settings = $shell.CreateShortcut($lnkSettings)
 $settings.TargetPath = Join-Path $out 'Chameleon Settings.exe'
 $settings.Arguments = ''
 $settings.WorkingDirectory = $out
-$settings.IconLocation = "$env:SystemRoot\System32\imageres.dll,-70"
+$settings.IconLocation = Join-Path $appDir 'assets\icon.ico'
 $settings.Description = ''
 $settings.Save()
+
+# Ask Explorer to refresh cached icons so updated exe and shortcut icons show at once.
+$ie4uinit = Join-Path $env:WINDIR 'System32\ie4uinit.exe'
+if (Test-Path $ie4uinit) { & $ie4uinit -show | Out-Null }
 
 $size = [math]::Round(((Get-ChildItem $out -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB), 1)
 Write-Host ''
@@ -128,4 +155,4 @@ Write-Host "Done:      $out   ($size MB)"
 Write-Host "Shortcut:  $lnk"
 Write-Host "Settings:  $lnkSettings"
 Write-Host ''
-Write-Host 'Drag a folder or a .md file onto the shortcut to open it.'
+Write-Host 'Drag a folder or a .md file onto Chameleon.exe to open it.'

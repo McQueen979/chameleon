@@ -301,28 +301,20 @@ body {
 
 /* ------------------------------------------------------------------ 关于 */
 
-.about__desc {
-  margin: 0 0 12px;
-  font-size: 11.5px;
-  line-height: 1.75;
-  color: var(--fg-60);
-}
-
 .about {
-  display: grid;
-  grid-template-columns: 3.2em 1fr;
-  gap: 5px 10px;
-  margin: 0;
   font-size: 11.5px;
-}
-
-.about dt {
-  color: var(--fg-40);
-}
-
-.about dd {
-  margin: 0;
+  line-height: 1.6;
   color: var(--fg-80);
+}
+
+.about__line,
+.about__note {
+  margin: 0;
+}
+
+.about__group + .about__note,
+.about__note + .about__note {
+  margin-top: 0.8em;
 }
 
 .link {
@@ -336,6 +328,12 @@ body {
   cursor: pointer;
   border-bottom: 1px solid var(--fg-40);
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.link--ext::after {
+  content: "↗";
+  margin-left: 0.15em;
+  font-size: 0.95em;
 }
 
 .link:hover {

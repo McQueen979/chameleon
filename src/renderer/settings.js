@@ -56,6 +56,7 @@ const el = {
   aboutVersion: $('aboutVersion'),
   linkRepo: $('linkRepo'),
   linkIssues: $('linkIssues'),
+  linkLicense: $('linkLicense'),
 };
 
 const state = {
@@ -337,9 +338,10 @@ el.btnReset.addEventListener('click', () => {
 el.btnConfig.addEventListener('click', () => api.showConfig());
 el.btnClose.addEventListener('click', () => window.close());
 
-// 关于：仓库与反馈都跳系统浏览器，不在窗口内导航
+// 关于：主页、反馈与许可证都跳系统浏览器，不在窗口内导航
 el.linkRepo.addEventListener('click', () => api.openExternal(REPO_URL));
 el.linkIssues.addEventListener('click', () => api.openExternal(`${REPO_URL}/issues`));
+el.linkLicense.addEventListener('click', () => api.openExternal(`${REPO_URL}/blob/main/LICENSE`));
 
 /* ---------------------------------------------------------------- 启动 */
 
